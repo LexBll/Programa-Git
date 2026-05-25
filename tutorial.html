@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial</title>
+
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+  <div class="hero">
+
+    <div class="hero-left">
+      <h1>Diagnóstico de tu conexión a Internet</h1>
+    </div>
+
+    <div class="hero-right">
+      <p>Aprende a verificar el ping, tu dirección IP y tu dirección MAC.</p>
+      <p>Hoy veremos parte de mi trabajo como generalista de IT.</p>
+    </div> </div> </header>
+
+  <main>
+
+    <!-- SOBRE PING --> 
+    <section id="ping">
+      <button onclick="copiarTexto('ping google.com')">
+  Copiar comando ping
+</button>
+      <h2>1. Verificar el Ping</h2>
+      <p>El ping mide la latencia entre tu equipo y un servidor en Internet.</p>
+
+      <h3>En Windows:</h3>
+      <ol>
+        <li>Abrimos el símbolo del sistema (CMD)</li>
+        <li>Escribes el siguiente comando:</li>
+      </ol>
+
+      <pre><code>ping google.com</code></pre>
+
+      <h3>En Mac o Linux:</h3>
+      <ol>
+        <li>Abrimos la terminal</li>
+        <li>Ejecutamos:</li>
+      </ol>
+
+      <pre><code>ping google.com</code></pre>
+
+      <p><strong>Interpretación:</strong> Un ping menor a 50ms es bueno, mayor a 100ms puede indicar latencia o perdida de paquetes por parte de ISP -internet service provider- </p>
+      <p> El ping se mide en milisengundos que es el tiempo que tardan tus comandos como el click o tu informacion en ir y volver de un servidor </p>
+    </section>
+
+    <!--  SECCIÓN IP -->
+    <section id="ip">
+      <p>Tu IP actual es: <strong id="ip-usuario">Cargando...</strong></p>
+      <p>Sistema operativo: <strong id="so"></strong></p> <p>Estado de conexión: <strong id="estado"></strong></p>
+      <h2>2. Identificar tu Dirección IP</h2>
+      <p>Nuestra dirección IP identifica tu dispositivo en la red.</p>
+
+      <h3>IP pública:</h3>
+      <p>Puedes verla visitando páginas como:</p>
+      <ul>
+        <li><a href="https://whatismyipaddress.com" target="_blank">WhatIsMyIPAddress</a></li>
+        <li><a href="https://ipinfo.io" target="_blank">IPInfo</a></li>
+      </ul>
+
+      <h3>IP local (Windows):</h3>
+      <pre><code>ipconfig</code></pre>
+      <p> la IP local nos permite ver si el puerto que tiene conectado ese PC esta programado correctamente </p>
+
+      <h3>IP local (Mac/Linux):</h3>
+      <pre><code>ifconfig</code></pre>
+    </section>
+
+    <!-- SECCIÓN MAC -->
+    <section id="mac">
+      <h2>3. Verificar tu Dirección MAC</h2>
+      <p>La dirección MAC es un identificador único de tu tarjeta de red.</p>
+
+      <h3>En Windows:</h3>
+      <pre><code>getmac</code></pre>
+
+      <h3>Alternativa en Windows:</h3>
+      <pre><code>ipconfig /all</code></pre>
+
+      <h3>En Mac/Linux:</h3>
+      <pre><code>ifconfig</code></pre>
+
+      <p>Buscamos algo como: <code>00:1A:2B:3C:4D:5E</code></p>
+      <p> la direccion mac nos permite hacer listas de dispositivos permitidos en la red, si el dispositivo es desconocido infraestructura me avisa para que yo busque que fue lo que se conectó</p>
+    </section>
+
+    <!-- detalles -->
+    <section id="tips">
+      <h2>En mi trabajo</h2>
+      <ul>
+        <li>Usamos una herramienta llamada smokeping para verificar el estado de nuestra red</li>
+        <li>Usamos cable Ethernet para mayor estabilidad</li>
+        <li>El equipo de infraestructura vigila que no se saturen las redes con dispositos no permitidos</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Esteban Ballesteros - GA6-220501096-AA4-EV01</p>
+  </footer>
+
+
+<!-- no pude agregar el script en otra pagina por ahora, como que no entendi bien como enlazarlo jajaaja -->
+
+  <script id="6v63mi">
+/* esto detecta la ip an entrar a la pagina con una api gratuita https://www.ipify.org */
+async function obtenerIP() {
+  try {
+    const res = await fetch("https://api.ipify.org?format=json");
+    const data = await res.json();
+    document.getElementById("ip-usuario").textContent = data.ip;
+  } catch {
+    document.getElementById("ip-usuario").textContent = "No disponible";
+  }
+}
+
+function detectarSO() {
+  const plataforma = navigator.platform.toLowerCase();
+  let so = "Desconocido";
+
+  if (plataforma.includes("win")) so = "Windows";
+  else if (plataforma.includes("mac")) so = "Mac";
+  else if (plataforma.includes("linux")) so = "Linux";
+
+  document.getElementById("so").textContent = so;
+}
+
+function copiarTexto(texto) {
+  navigator.clipboard.writeText(texto);
+  alert("Comando copiado: " + texto);
+}
+
+function estadoConexion() {
+  const estado = navigator.onLine ? "🟢 En línea" : "🔴 Sin conexión";
+  document.getElementById("estado").textContent = estado;
+}
+
+window.addEventListener("load", () => {
+  obtenerIP();
+  detectarSO();
+  estadoConexion();
+});
+
+window.addEventListener("online", estadoConexion);
+window.addEventListener("offline", estadoConexion);
+</script>
+</body>
+</html>

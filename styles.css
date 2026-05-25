@@ -1,0 +1,151 @@
+/* RESET BÁSICO */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Georgia', serif;
+}
+
+/* COLOREZ */
+:root {
+  --azul: #3f4e7a;
+  --durazno: #f2a172;
+  --fondo: #f5f5f5;
+  --texto: #2c2c2c;
+  --rojizo: #CD5C5C;
+}
+
+/* cuierpo pue */
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+/* es la cabecera dela pagina */
+header {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--azul);
+  padding: 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.hero-left h1 {
+  font-size: 3.5rem;
+  color: var(--durazno);
+  line-height: 1.2;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: white;
+  max-width: 400px;
+}
+
+header > * {
+  flex: 1;
+}
+
+header {
+  background-color: var(--azul);
+  color: white;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: var(--durazno);
+  margin-bottom: 20px;
+}
+
+header p {
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+header {
+  padding: 60px;
+  display: flex;
+  align-items: center;
+}
+
+/* boton ping */
+button {
+  background-color: #6c7ae0;
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+main {
+  padding: 60px 40px;
+}
+
+section {
+  margin-bottom: 80px;
+  text-align: center;
+}
+
+h2 {
+  color: var(--azul);
+  margin-bottom: 40px;
+  font-size: 2rem;
+}
+
+#ping, #ip, #mac {
+  max-width: 800px;
+  margin: auto;
+  text-align: left;
+}
+
+#tips ul {
+  list-style: none;
+}
+
+#tips li {
+  margin-bottom: 10px;
+}
+
+pre {
+  background: #1e1e1e;
+  color: #00ff9c;
+  padding: 15px;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+/* pie de pagina */
+footer {
+  background: var(--azul);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* lina del lado */
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: var(--rojizo);
+}
